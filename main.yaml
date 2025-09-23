@@ -1,0 +1,28 @@
+trigger: 
+  branches: 
+     include: 
+       - main
+
+pool: $(agentpool)
+
+stages:
+- stage: Build
+  displayName: 'Build Stage'
+  jobs:
+  - job: BuildJob
+    displayName: 'Build Job'
+    steps:
+    - script: echo "Restoring project dependencies..."
+      displayName: 'Restore dependencies'
+    - script: echo "Building the project..."
+      displayName: 'Build Project'
+
+- stage: Test
+  dependsOn: Build
+  displayName: 'Test Stage'
+  jobs:
+  - job: TestJob
+    displayName: 'Test Job'
+    steps:
+    - script: echo "Running unit tests..."
+      displayName: 'Run Unit Tests'
